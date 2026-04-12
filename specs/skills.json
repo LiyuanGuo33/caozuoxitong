@@ -1,0 +1,302 @@
+[
+  {
+    "code": "A1",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "区分信息与数据",
+    "description": "理解信息与数据的区别，知道数据是信息的可处理表示。",
+    "difficulty": 1,
+    "world": "M1",
+    "contentLevel": "core"
+  },
+  {
+    "code": "A2",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "区分编码与表示",
+    "description": "理解编码与表示不是同一个概念，能区分二者的作用。",
+    "difficulty": 1,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "A3",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "理解信息进入计算机必须先被表示",
+    "description": "理解计算机只能处理经过形式化表示的信息。",
+    "difficulty": 1,
+    "world": "M1",
+    "contentLevel": "core"
+  },
+  {
+    "code": "A4",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "理解范围、精度、存储成本的权衡",
+    "description": "理解数据表示方案要在范围、精度和成本之间平衡。",
+    "difficulty": 2,
+    "world": "M1",
+    "contentLevel": "core"
+  },
+  {
+    "code": "A5",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "理解位、字节、位宽对表示能力的影响",
+    "description": "理解位宽会影响可表示范围、精度和编码容量。",
+    "difficulty": 2,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "A6",
+    "module": "A",
+    "chapterCode": "CH2",
+    "title": "能根据任务需求选择合适表示粒度",
+    "description": "能根据任务需求选择更合适的数据表示粒度与形式。",
+    "difficulty": 3,
+    "world": "M1",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B1",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "十进制与二进制转换",
+    "description": "掌握十进制与二进制之间的基本转换。",
+    "difficulty": 1,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "B2",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "二进制与八/十六进制转换",
+    "description": "掌握二进制与八进制、十六进制之间的快速转换。",
+    "difficulty": 1,
+    "world": "M1",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B3",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "无符号整数表示范围",
+    "description": "理解无符号整数的表示方式与范围。",
+    "difficulty": 2,
+    "world": "M1",
+    "contentLevel": "core"
+  },
+  {
+    "code": "B4",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "有符号整数表示基本概念",
+    "description": "理解有符号整数的表示需求与基本思想。",
+    "difficulty": 2,
+    "world": "M3",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B5",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "原码表示",
+    "description": "理解原码的构成方式及其局限。",
+    "difficulty": 2,
+    "world": "M3",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B6",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "反码表示",
+    "description": "理解反码的构成方式及其局限。",
+    "difficulty": 2,
+    "world": "M3",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B7",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "补码表示",
+    "description": "理解补码的构成方式及其在计算机中的意义。",
+    "difficulty": 3,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "B8",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "根据补码求真值 / 根据真值写补码",
+    "description": "能在补码与真值之间进行双向转换。",
+    "difficulty": 3,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "B9",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "溢出判断",
+    "description": "理解并判断定长整数运算中的溢出现象。",
+    "difficulty": 4,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "B10",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "定点数表示基本思想",
+    "description": "理解定点数表示的基本思想与适用场景。",
+    "difficulty": 3,
+    "world": "M3",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B11",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "浮点数表示基本思想",
+    "description": "理解浮点数表示的基本思想与适用场景。",
+    "difficulty": 3,
+    "world": "M3",
+    "contentLevel": "support"
+  },
+  {
+    "code": "B12",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "浮点精度误差",
+    "description": "理解浮点数表示会带来的精度误差问题。",
+    "difficulty": 4,
+    "world": "M3",
+    "contentLevel": "extension"
+  },
+  {
+    "code": "B13",
+    "module": "B",
+    "chapterCode": "CH2",
+    "title": "根据场景选择数值表示方式",
+    "description": "能根据场景选择整数、定点或浮点等数值表示方式。",
+    "difficulty": 4,
+    "world": "M3",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C1",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "理解字符编码的基本思想",
+    "description": "理解字符编码的基本目的与核心思想。",
+    "difficulty": 1,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C2",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "ASCII 的作用与局限",
+    "description": "理解 ASCII 的作用范围以及不能覆盖中文等局限。",
+    "difficulty": 2,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C3",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "Unicode 的统一字符集思想",
+    "description": "理解 Unicode 作为统一字符集思想的意义。",
+    "difficulty": 2,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C4",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "UTF-8 是编码实现方式",
+    "description": "理解 UTF-8 是 Unicode 的一种编码实现方式。",
+    "difficulty": 3,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C5",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "能分析乱码的常见原因",
+    "description": "能根据场景分析乱码的常见成因并提出修复思路。",
+    "difficulty": 4,
+    "world": "M2",
+    "contentLevel": "core"
+  },
+  {
+    "code": "C6",
+    "module": "C",
+    "chapterCode": "CH2",
+    "title": "理解图像/音频/布尔等非数值数据也需表示",
+    "description": "理解除文本外，图像、音频和布尔等也需要形式化表示。",
+    "difficulty": 2,
+    "world": "M2",
+    "contentLevel": "support"
+  },
+  {
+    "code": "D1",
+    "module": "D",
+    "chapterCode": "CH2",
+    "title": "理解为什么需要校验",
+    "description": "理解数据传输或存储过程中需要校验的原因。",
+    "difficulty": 1,
+    "world": "M4",
+    "contentLevel": "core"
+  },
+  {
+    "code": "D2",
+    "module": "D",
+    "chapterCode": "CH2",
+    "title": "奇偶校验的基本思想与能力边界",
+    "description": "理解奇偶校验的基本思想及其检错能力边界。",
+    "difficulty": 2,
+    "world": "M4",
+    "contentLevel": "core"
+  },
+  {
+    "code": "D3",
+    "module": "D",
+    "chapterCode": "CH2",
+    "title": "校验和的基本作用",
+    "description": "理解校验和作为差错检测方法的基本作用。",
+    "difficulty": 2,
+    "world": "M4",
+    "contentLevel": "support"
+  },
+  {
+    "code": "D4",
+    "module": "D",
+    "chapterCode": "CH2",
+    "title": "CRC 的基本作用与适用场景",
+    "description": "理解 CRC 的基本作用及其适用场景。",
+    "difficulty": 3,
+    "world": "M4",
+    "contentLevel": "core"
+  },
+  {
+    "code": "D5",
+    "module": "D",
+    "chapterCode": "CH2",
+    "title": "区分检错与纠错",
+    "description": "理解检错与纠错的区别及不同机制的能力范围。",
+    "difficulty": 3,
+    "world": "M4",
+    "contentLevel": "core"
+  }
+]
