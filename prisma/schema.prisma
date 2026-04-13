@@ -1,0 +1,259 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Prisma 7 — generator uses "prisma-client" with explicit output;
+// datasource URL lives in prisma.config.ts (url removed from schema in v7).
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ── Enums ─────────────────────────────────────────────────────────────────────
+
+enum CardType {
+  first_learn
+  review
+  quick_check
+}
+
+enum StepType {
+  classify
+  cause
+  rule
+  transfer
+}
+
+// ── Users ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  goalSelections   StudentGoalSelection[]
+  skillStates      SkillState[]
+  learningSessions LearningSession[]
+  taskAttempts     TaskAttempt[]
+  feedbackEvents   FeedbackEvent[]
+  recommendations  Recommendation[]
+
+  @@map("users")
+}
+
+model StudentGoalSelection {
+  id         String   @id @default(cuid())
+  userId     String
+  goalType   String
+  selectedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("studentGoalSelections")
+}
+
+// ── Knowledge Graph ───────────────────────────────────────────────────────────
+
+model Skill {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  module       String
+  chapterCode  String
+  title        String
+  description  String
+  difficulty   Int
+  world        String
+  contentLevel String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  fromRelations    SkillRelation[]  @relation("FromSkill")
+  toRelations      SkillRelation[]  @relation("ToSkill")
+  skillCards       SkillCard[]
+  skillStates      SkillState[]
+  taskAttempts     TaskAttempt[]
+  learningSessions LearningSession[]
+  feedbackEvents   FeedbackEvent[]
+  recommendations  Recommendation[]
+
+  @@map("skills")
+}
+
+model SkillRelation {
+  id            String   @id @default(cuid())
+  fromSkillCode String
+  toSkillCode   String
+  relationType  String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  fromSkill Skill @relation("FromSkill", fields: [fromSkillCode], references: [code])
+  toSkill   Skill @relation("ToSkill",   fields: [toSkillCode],   references: [code])
+
+  @@unique([fromSkillCode, toSkillCode, relationType])
+  @@map("skillRelations")
+}
+
+// ── Missions ──────────────────────────────────────────────────────────────────
+
+model Mission {
+  id             String   @id @default(cuid())
+  title          String
+  description    String?
+  skillCodesJson Json
+  orderIndex     Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  learningSessions LearningSession[]
+
+  @@map("missions")
+}
+
+// ── Question Bank ─────────────────────────────────────────────────────────────
+
+model QuestionBank {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  stem           String
+  questionType   String
+  skillTagsJson  Json
+  correctAnswer  String
+  optionsJson    Json?
+  difficulty     Int
+  errorType      String?
+  explanationKey String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  taskAttempts TaskAttempt[]
+
+  @@map("questionBank")
+}
+
+// ── Skill Cards ───────────────────────────────────────────────────────────────
+
+model SkillCard {
+  id              String   @id @default(cuid())
+  skillCode       String
+  cardType        CardType
+  templateCode    String
+  questionIdsJson Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  skill            Skill             @relation(fields: [skillCode], references: [code])
+  learningSessions LearningSession[]
+
+  @@map("skillCards")
+}
+
+// ── Learning Sessions ─────────────────────────────────────────────────────────
+
+model LearningSession {
+  id           String    @id @default(cuid())
+  userId       String
+  skillCode    String
+  missionId    String?
+  skillCardId  String?
+  cardType     CardType
+  startedAt    DateTime  @default(now())
+  completedAt  DateTime?
+  sessionScore Float?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user         User       @relation(fields: [userId],     references: [id])
+  skill        Skill      @relation(fields: [skillCode],  references: [code])
+  mission      Mission?   @relation(fields: [missionId],  references: [id])
+  skillCard    SkillCard? @relation(fields: [skillCardId], references: [id])
+  taskAttempts TaskAttempt[]
+
+  @@map("learningSessions")
+}
+
+// ── Task Attempts ─────────────────────────────────────────────────────────────
+
+model TaskAttempt {
+  id              String    @id @default(cuid())
+  userId          String
+  skillCode       String
+  questionId      String
+  sessionId       String?
+  stepType        StepType
+  userAnswer      String
+  firstTryCorrect Boolean
+  finalCorrect    Boolean
+  usedHint        Boolean   @default(false)
+  responseTimeMs  Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user     User             @relation(fields: [userId],     references: [id])
+  skill    Skill            @relation(fields: [skillCode],  references: [code])
+  question QuestionBank     @relation(fields: [questionId], references: [id])
+  session  LearningSession? @relation(fields: [sessionId],  references: [id])
+
+  @@map("taskAttempts")
+}
+
+// ── Skill State ───────────────────────────────────────────────────────────────
+
+model SkillState {
+  id             String    @id @default(cuid())
+  userId         String
+  skillCode      String
+  mastery        Float     @default(0)
+  stabilityLevel Float     @default(0)
+  nextReviewAt   DateTime?
+  isUnlocked     Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user  User  @relation(fields: [userId],    references: [id])
+  skill Skill @relation(fields: [skillCode], references: [code])
+
+  @@unique([userId, skillCode])
+  @@map("skillState")
+}
+
+// ── Feedback Events ───────────────────────────────────────────────────────────
+
+model FeedbackEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  skillCode   String
+  eventType   String
+  payloadJson Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User  @relation(fields: [userId],    references: [id])
+  skill Skill @relation(fields: [skillCode], references: [code])
+
+  @@map("feedbackEvents")
+}
+
+// ── Recommendations ───────────────────────────────────────────────────────────
+
+model Recommendation {
+  id                   String   @id @default(cuid())
+  userId               String
+  recommendedSkillCode String
+  recommendedCardType  CardType
+  recommendedStyle     String?
+  reason               String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user  User  @relation(fields: [userId],               references: [id])
+  skill Skill @relation(fields: [recommendedSkillCode], references: [code])
+
+  @@map("recommendations")
+}
