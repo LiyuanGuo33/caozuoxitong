@@ -1,0 +1,34 @@
+[
+  {
+    "code": "M1",
+    "chapterCode": "CH2",
+    "title": "教务处离谱分数",
+    "description": "围绕数据表示的作用、范围、精度、位宽和表示方案选择展开的主题世界。",
+    "worldFocus": ["A1", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B13"],
+    "status": "planned"
+  },
+  {
+    "code": "M2",
+    "chapterCode": "CH2",
+    "title": "门禁系统乱码名单",
+    "description": "围绕字符编码、ASCII、Unicode、UTF-8 与乱码分析展开的主题世界。",
+    "worldFocus": ["A1", "A2", "C1", "C2", "C3", "C4", "C5", "C6"],
+    "status": "active"
+  },
+  {
+    "code": "M3",
+    "chapterCode": "CH2",
+    "title": "实验室传感器失控",
+    "description": "围绕二进制、补码、位宽、溢出、浮点与数值表示选择展开的主题世界。",
+    "worldFocus": ["A5", "B1", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12", "B13"],
+    "status": "active"
+  },
+  {
+    "code": "M4",
+    "chapterCode": "CH2",
+    "title": "校园网包丢失事件",
+    "description": "围绕校验、奇偶校验、校验和、CRC、检错与纠错展开的主题世界。",
+    "worldFocus": ["D1", "D2", "D3", "D4", "D5"],
+    "status": "planned"
+  }
+]

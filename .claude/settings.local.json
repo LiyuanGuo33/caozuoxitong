@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(npx prisma:*)",
-      "Bash(DATABASE_URL=\"postgresql://user:pass@localhost:5432/coa\" npx prisma validate)"
+      "Bash(DATABASE_URL=\"postgresql://user:pass@localhost:5432/coa\" npx prisma validate)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('scripts',{}\\), indent=2\\)\\); print\\('---'\\); print\\('prisma config:', json.dumps\\(d.get\\('prisma',{}\\), indent=2\\)\\); print\\('type:', d.get\\('type','cjs'\\)\\)\")",
+      "Bash(python:*)",
+      "Bash(grep -E \"^tsx$|^ts-node$\")",
+      "Bash(npx tsx:*)"
     ]
   }
 }
